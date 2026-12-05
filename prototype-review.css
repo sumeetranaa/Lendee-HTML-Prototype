@@ -1,0 +1,95 @@
+/* Preview shell: preserve the original mobile canvas, fit its frame to the window. */
+body > .stage {
+  min-height: 100dvh;
+  height: 100dvh;
+  box-sizing: border-box;
+  padding: 24px 16px;
+  justify-content: center;
+}
+.prototype-viewport { position: relative; flex: none; }
+.prototype-viewport > .phone {
+  position: absolute;
+  left: 13px;
+  top: 13px;
+  transform: scale(var(--prototype-scale, 1));
+  transform-origin: top left;
+  /* Only the feed scrolls. Focusing a nested control must not shift the frame. */
+  overflow: clip;
+}
+.proto-topleft, .dev-toggle { max-height: calc(100dvh - 36px); overflow-y: auto; }
+.proto-topleft { padding: 10px; gap: 8px; border-radius: 21px; }
+.proto-brand img, .proto-brand svg { height: 21px; }
+.proto-role { padding: 3px; gap: 3px; }
+.proto-role__seg { font-size: 12px; padding: 8px 10px; }
+.dev-toggle { width: 280px; padding: 12px 14px; border-radius: 21px; }
+.dev-toggle__label { font-size: 12px; }
+.dev-toggle .as-switch { transform: scale(.9); transform-origin: right center; }
+.prototype-lock { flex: none; vertical-align: -2px; }
+/* The introductory slides share one anchored navigation row. */
+.onb-screen:has(> .onb-intro-footer) { animation: none; }
+.onb-intro-footer {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: max(32px, env(safe-area-inset-bottom));
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.onb-intro-footer .onb-dots { position: static; margin: 0; }
+.onb-intro-footer :is(.onb-nextlink, .onb-cta-pill) {
+  position: static;
+  margin: 0;
+  width: 132px;
+  height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.onb-intro-footer .onb-nextlink {
+  width: 96px;
+  margin-left: auto;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  color: #fff;
+  background: transparent;
+}
+.onb-intro-footer .onb-nextlink:hover { background: rgba(255, 255, 255, .1); }
+[data-settings-item="refer"] .settings-item__title { display: flex; align-items: center; gap: 8px; }
+[data-settings-item="refer"] .prototype-lock { color: #7b7b7b; }
+[data-prototype-removed] { display: none !important; }
+/* Overlap paint edges by one canvas pixel: fractional preview scales otherwise
+   expose the white surface between independently painted sticky layers. */
+.prototype-viewport > .phone > .statusbar { height: 45px; }
+.prototype-viewport > .phone:has(#walletPage.open) > .statusbar {
+  background: #00331b !important;
+  color: #fff;
+}
+.prototype-viewport > .phone:has(#walletPage.open) > .statusbar .icons svg {
+  filter: brightness(0) invert(1);
+}
+.cs-sticky { margin-bottom: -1px; }
+.cs-sticky::after { bottom: -1px; }
+.cs-sticky--dark.cs-noise { background-position: 0 -44px; }
+.cs-ft-hero.cs-noise { background-position: 0 -106px; }
+.phone:has(.screen.is-home #homeFeedFirstTime:not([hidden]) > .cs-sticky--dark:not(.is-scrolled)) {
+  background-color: #0f0f0f;
+}
+.cs-guides, .cs-more__row { touch-action: pan-x pan-y; overscroll-behavior-x: contain; }
+.cs-guides:focus-visible, .cs-more__row:focus-visible { outline: 2px solid #049f5e; outline-offset: 3px; }
+.cs-guides.is-dragging, .cs-more__row.is-dragging { cursor: grabbing; user-select: none; }
+@media (hover: hover) and (pointer: fine) {
+  .cs-guides, .cs-more__row { scroll-snap-type: none; cursor: grab; }
+}
+@media (min-width: 441px) and (max-width: 899px) {
+  .proto-topleft { left: 10px; top: 10px; padding: 8px; }
+  .dev-toggle { right: 10px; top: 10px; width: 180px; max-height: calc(100dvh - 20px); padding: 10px; }
+}
+@media (max-width: 440px) {
+  body > .stage { padding: 0; min-height: 100dvh; height: 100dvh; }
+  .prototype-viewport { width: 100% !important; height: 100dvh !important; }
+  .prototype-viewport > .phone { position: relative; left: 0; top: 0; transform: none; }
+}
